@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Return Trap | Retail Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="logo">R<span>T</span></span><span><b>THE RETURN TRAP</b><small>RETAIL INTELLIGENCE</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <a class="nav active" href="#overview"><span>◈</span> Overview</a>
+  <a class="nav" href="#returns"><span>↗</span> Return analytics</a>
+  <a class="nav" href="#products"><span>▥</span> Product insights</a>
+  <a class="nav" href="#explore"><span>⌘</span> Data explorer</a>
+  <div class="side-bottom"><div class="online"><i></i><b>Dashboard online</b><p>Your retail data is ready to explore.</p></div><div class="side-foot"><span class="mini-logo">RT</span><span><b>Analytics workspace</b><small>Student project</small></span></div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+ <div><div class="crumb">DASHBOARD <span>/</span> OVERVIEW</div><h1>Good insights start <em>here.</em></h1><p>Understand what's being returned, where it happens, and how it affects revenue.</p></div>
+ <div class="actions"><button class="btn ghost" id="resetBtn">↻ Reset data</button><label class="btn primary">＋ Upload CSV<input type="file" id="uploadInput" accept=".csv" hidden></label></div>
+</header>
+<section class="hero">
+ <div class="hero-text"><div class="eyebrow"><i></i> RETAIL PERFORMANCE MONITOR</div><h2>Find the pattern.<br><span>Stop the return trap.</span></h2><p>Turn raw order data into meaningful business decisions.</p></div>
+ <div class="hero-visual"><div class="orb o1"></div><div class="orb o2"></div><div class="hero-core">↗</div><div class="float f1">RETURN RATE<strong id="heroRate">—</strong></div><div class="float f2">DATA POINTS<strong id="heroRows">—</strong></div><b class="star s1">✦</b><b class="star s2">✧</b></div>
+</section>
+<section class="filters">
+ <div class="filter-intro"><span>⌕</span><div><b>Filter your data</b><small>Explore a specific segment</small></div></div>
+ <label>PRODUCT CATEGORY<select id="categoryFilter"><option value="All">All categories</option></select></label>
+ <label>PRODUCT<select id="productFilter"><option value="All">All products</option></select></label>
+ <label>FROM<input type="date" id="fromDate"></label><label>TO<input type="date" id="toDate"></label>
+ <button class="clear" id="clearBtn">Clear all ↗</button>
+</section>
+<section id="overview" class="section">
+ <div class="section-title"><div><small>AT A GLANCE</small><h2>Your business, <em>decoded.</em></h2></div><span class="data-status"><i></i><b id="datasetStatus">Loading dataset…</b></span></div>
+ <div class="kpis">
+  <article class="kpi"><div class="kpi-head">Total orders<span class="ico purple">▦</span></div><strong id="orders">—</strong><small>Unique purchase transactions</small></article>
+  <article class="kpi"><div class="kpi-head">Returned units<span class="ico orange">↩</span></div><strong id="returned">—</strong><small>Units sent back by customers</small></article>
+  <article class="kpi"><div class="kpi-head">Kept by customers<span class="ico green">✓</span></div><strong id="kept">—</strong><small>Purchased units not returned</small></article>
+  <article class="kpi featured"><div class="kpi-head">Return percentage<span class="ico pink">％</span></div><strong id="rate">—</strong><small>Returns against purchased units</small><div class="progress"><i id="rateBar"></i></div></article>
+ </div>
+ <div class="mini-kpis"><div><small>Refund value</small><b id="refunds">—</b><span>↘</span></div><div><small>Net revenue</small><b id="revenue">—</b><span>₹</span></div><div><small>Gross revenue</small><b id="gross">—</b><span>↗</span></div><div><small>Unique buyers</small><b id="buyers">—</b><span>♙</span></div></div>
+</section>
+<section id="returns" class="section">
+ <div class="section-title"><div><small>RETURN ANALYTICS</small><h2>What's coming <em>back?</em></h2></div><p>A closer look at return behaviour</p></div>
+ <div class="chart-grid">
+  <article class="chart-card"><div class="chart-head"><div><small>ORDER BREAKDOWN</small><h3>Returned vs. retained</h3></div><span class="chip">UNIT SHARE</span></div><div class="donut-wrap"><canvas id="statusChart"></canvas><div class="donut-label"><b id="unitTotal">—</b><small>TOTAL UNITS</small></div></div><div class="legend" id="statusLegend"></div></article>
+  <article class="chart-card"><div class="chart-head"><div><small>CATEGORY PERFORMANCE</small><h3>Returns by category</h3></div><span class="chip">RETURNED UNITS</span></div><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></article>
+ </div>
+ <div class="chart-grid lower" id="products">
+  <article class="chart-card"><div class="chart-head"><div><small>RETURN TIMELINE</small><h3>Monthly return movement</h3></div><span class="chip coral-chip">MONTHLY TREND</span></div><div class="chart-wrap tall"><canvas id="trendChart"></canvas></div></article>
+  <article class="chart-card"><div class="chart-head"><div><small>PRODUCT WATCHLIST</small><h3>Most returned products</h3></div><span class="chip">TOP 8</span></div><div class="chart-wrap tall"><canvas id="productChart"></canvas></div></article>
+ </div>
+</section>
+<section id="explore" class="section">
+ <div class="section-title"><div><small>ADVANCED EXPLORATION</small><h2>Inside the <em>dataset.</em></h2></div><p>Data quality & descriptive statistics</p></div>
+ <article class="eda-card"><div class="eda-grid">
+  <div><small>ROWS ANALYSED</small><b id="rows">—</b></div><div><small>DATA COLUMNS</small><b id="columns">17</b></div><div><small>MISSING VALUES</small><b id="missing">—</b></div><div><small>DUPLICATE ROWS</small><b id="duplicates">—</b></div><div><small>CATEGORIES</small><b id="categories">—</b></div><div><small>PRODUCTS</small><b id="productCount">—</b></div>
+ </div><div class="insights"><div><small>✦ HIGHEST RETURN CATEGORY</small><b id="topCategory">—</b></div><div><small>✦ MOST RETURNED PRODUCT</small><b id="topProduct">—</b></div><div><small>↩ RETURN RECORDS</small><b id="returnRecords">—</b></div></div>
+ <div class="table-head"><div><b>Descriptive statistics</b><small>Numeric column distribution</small></div><button id="downloadBtn" class="download">↓ Download filtered CSV</button></div>
+ <div class="table-scroll"><table id="statsTable"><thead></thead><tbody></tbody></table></div>
+ </article>
+</section>
+<footer><b>THE RETURN TRAP <i>•</i> RETAIL INTELLIGENCE</b><span>Built with HTML · CSS · JavaScript · Chart.js</span></footer>
+</main>
+<div id="toast" class="toast"></div>
+<script src="./app.js"></script>
+</body></html>
